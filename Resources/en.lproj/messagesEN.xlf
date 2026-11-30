@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file datatype="plaintext" original="messages" source-language="en" target-language="en">
+		<body>
+			<trans-unit id="App_Title" resname="App_Title">
+				<source>Plaque Chart</source>
+				<target>Plaque Chart</target>
+			</trans-unit>
+			<trans-unit id="Home_Status" resname="Home_Status">
+				<source>{1} exam result(s), {2} staff member(s)</source>
+				<target>{1} exam result(s), {2} staff member(s)</target>
+			</trans-unit>
+			<trans-unit id="Hint_ToggleTeeth" resname="Hint_ToggleTeeth">
+				<source>Click a tooth number to toggle it between visible and missing.</source>
+				<target>Click a tooth number to toggle it between visible and missing.</target>
+			</trans-unit>
+			<trans-unit id="Status_Count" resname="Status_Count">
+				<source>{1} record(s)</source>
+				<target>{1} record(s)</target>
+			</trans-unit>
+			<trans-unit id="Alert_SelectStaff" resname="Alert_SelectStaff">
+				<source>Select a staff member.</source>
+				<target>Select a staff member.</target>
+			</trans-unit>
+			<trans-unit id="Alert_EnterPatient" resname="Alert_EnterPatient">
+				<source>Enter a patient number.</source>
+				<target>Enter a patient number.</target>
+			</trans-unit>
+			<trans-unit id="Alert_EnterName" resname="Alert_EnterName">
+				<source>Enter a name.</source>
+				<target>Enter a name.</target>
+			</trans-unit>
+			<trans-unit id="Alert_DeleteResult" resname="Alert_DeleteResult">
+				<source>Delete this exam result?</source>
+				<target>Delete this exam result?</target>
+			</trans-unit>
+			<trans-unit id="Alert_DeleteStaff" resname="Alert_DeleteStaff">
+				<source>Delete this staff member?</source>
+				<target>Delete this staff member?</target>
+			</trans-unit>
+			<trans-unit id="Alert_SaveFailed" resname="Alert_SaveFailed">
+				<source>Save failed: </source>
+				<target>Save failed: </target>
+			</trans-unit>
+			<trans-unit id="Alert_SeedFailed" resname="Alert_SeedFailed">
+				<source>Seeding sample data failed: </source>
+				<target>Seeding sample data failed: </target>
+			</trans-unit>
+			<trans-unit id="CommonMenuFile" resname="CommonMenuFile">
+				<source>File</source>
+				<target>File</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemQuit" resname="CommonMenuItemQuit">
+				<source>Quit</source>
+				<target>Quit</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuEdit" resname="CommonMenuEdit">
+				<source>Edit</source>
+				<target>Edit</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemUndo" resname="CommonMenuItemUndo">
+				<source>Undo</source>
+				<target>Undo</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemCut" resname="CommonMenuItemCut">
+				<source>Cut</source>
+				<target>Cut</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemCopy" resname="CommonMenuItemCopy">
+				<source>Copy</source>
+				<target>Copy</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemPaste" resname="CommonMenuItemPaste">
+				<source>Paste</source>
+				<target>Paste</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemClear" resname="CommonMenuItemClear">
+				<source>Clear</source>
+				<target>Clear</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemSelectAll" resname="CommonMenuItemSelectAll">
+				<source>Select All</source>
+				<target>Select All</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuMode" resname="CommonMenuMode">
+				<source>Mode</source>
+				<target>Mode</target>
+			</trans-unit>
+			<trans-unit id="CommonMenuItemDesign" resname="CommonMenuItemDesign">
+				<source>Design</source>
+				<target>Design</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

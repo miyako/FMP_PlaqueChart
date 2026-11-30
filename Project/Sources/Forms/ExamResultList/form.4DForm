@@ -1,0 +1,229 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 720,
+	"windowMinHeight": 520,
+	"windowMaxWidth": 720,
+	"windowMaxHeight": 520,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": ":xliff:Title_ExamResults",
+	"method": "method.4dm",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"titleText": {
+					"type": "text",
+					"class": "header",
+					"top": 14,
+					"left": 20,
+					"width": 400,
+					"height": 24,
+					"text": ":xliff:Title_ExamResults"
+				},
+				"btnBack": {
+					"type": "button",
+					"style": "flat",
+					"top": 12,
+					"left": 610,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Back",
+					"action": "cancel"
+				},
+				"lblSearch": {
+					"type": "text",
+					"class": "label",
+					"top": 52,
+					"left": 20,
+					"width": 90,
+					"height": 20,
+					"verticalAlign": "middle",
+					"text": ":xliff:Field_PatientID"
+				},
+				"inpSearch": {
+					"type": "input",
+					"dataSource": "Form.searchText",
+					"dataSourceTypeHint": "text",
+					"top": 50,
+					"left": 114,
+					"width": 180,
+					"height": 24
+				},
+				"btnSearch": {
+					"type": "button",
+					"style": "flat",
+					"top": 48,
+					"left": 302,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Search",
+					"method": "ObjectMethods/btnSearch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnShowAll": {
+					"type": "button",
+					"style": "flat",
+					"top": 48,
+					"left": 400,
+					"width": 110,
+					"height": 28,
+					"text": ":xliff:Button_ShowAll",
+					"method": "ObjectMethods/btnShowAll.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"lbResults": {
+					"type": "listbox",
+					"dataSource": "Form.results",
+					"listboxType": "collection",
+					"currentItemSource": "Form.currentResult",
+					"resizingMode": "legacy",
+					"top": 88,
+					"left": 20,
+					"width": 680,
+					"height": 360,
+					"method": "ObjectMethods/lbResults.4dm",
+					"events": [
+						"onDoubleClick"
+					],
+					"columns": [
+						{
+							"name": "colPatient",
+							"dataSource": "This.patientID",
+								"enterable": false,
+							"width": 100,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrPatient",
+								"text": ":xliff:Field_PatientID"
+							},
+							"footer": {
+								"name": "ftrPatient",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colStaff",
+							"dataSource": "This.staffName",
+								"enterable": false,
+							"width": 120,
+							"minWidth": 100,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrStaff",
+								"text": ":xliff:Field_Staff"
+							},
+							"footer": {
+								"name": "ftrStaff",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colRatio",
+							"dataSource": "This.redRatio",
+								"enterable": false,
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrRatio",
+								"text": ":xliff:Field_Ratio"
+							},
+							"footer": {
+								"name": "ftrRatio",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colComment",
+							"dataSource": "This.comment",
+								"enterable": false,
+							"width": 230,
+							"minWidth": 120,
+							"truncateMode": "ellipsis",
+							"header": {
+								"name": "hdrComment",
+								"text": ":xliff:Field_Comment"
+							},
+							"footer": {
+								"name": "ftrComment",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colDate",
+							"dataSource": "This.dateText",
+								"enterable": false,
+							"width": 110,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrDate",
+								"text": ":xliff:Field_Date"
+							},
+							"footer": {
+								"name": "ftrDate",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"btnView": {
+					"type": "button",
+					"style": "flat",
+					"top": 460,
+					"left": 20,
+					"width": 110,
+					"height": 28,
+					"text": ":xliff:Button_View",
+					"method": "ObjectMethods/btnView.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDelete": {
+					"type": "button",
+					"style": "flat",
+					"top": 460,
+					"left": 140,
+					"width": 110,
+					"height": 28,
+					"text": ":xliff:Button_Delete",
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusText": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"class": "status",
+					"top": 466,
+					"left": 280,
+					"width": 420,
+					"height": 18,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

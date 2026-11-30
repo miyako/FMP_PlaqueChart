@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file datatype="plaintext" original="fields" source-language="en" target-language="en">
+		<body>
+			<trans-unit id="Label_Staff" resname="Label_Staff">
+				<source>Staff</source>
+				<target>Staff</target>
+			</trans-unit>
+			<trans-unit id="Label_PatientID" resname="Label_PatientID">
+				<source>Patient ID</source>
+				<target>Patient ID</target>
+			</trans-unit>
+			<trans-unit id="Field_PatientID" resname="Field_PatientID">
+				<source>Patient ID</source>
+				<target>Patient ID</target>
+			</trans-unit>
+			<trans-unit id="Field_Staff" resname="Field_Staff">
+				<source>Staff</source>
+				<target>Staff</target>
+			</trans-unit>
+			<trans-unit id="Field_Ratio" resname="Field_Ratio">
+				<source>Red ratio</source>
+				<target>Red ratio</target>
+			</trans-unit>
+			<trans-unit id="Field_Comment" resname="Field_Comment">
+				<source>Comment</source>
+				<target>Comment</target>
+			</trans-unit>
+			<trans-unit id="Field_Date" resname="Field_Date">
+				<source>Date</source>
+				<target>Date</target>
+			</trans-unit>
+			<trans-unit id="Field_Name" resname="Field_Name">
+				<source>Name</source>
+				<target>Name</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

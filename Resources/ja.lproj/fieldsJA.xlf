@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file datatype="plaintext" original="fields" source-language="en" target-language="ja">
+		<body>
+			<trans-unit id="Label_Staff" resname="Label_Staff">
+				<source>Staff</source>
+				<target>担当スタッフ</target>
+			</trans-unit>
+			<trans-unit id="Label_PatientID" resname="Label_PatientID">
+				<source>Patient ID</source>
+				<target>患者番号</target>
+			</trans-unit>
+			<trans-unit id="Field_PatientID" resname="Field_PatientID">
+				<source>Patient ID</source>
+				<target>患者番号</target>
+			</trans-unit>
+			<trans-unit id="Field_Staff" resname="Field_Staff">
+				<source>Staff</source>
+				<target>スタッフ</target>
+			</trans-unit>
+			<trans-unit id="Field_Ratio" resname="Field_Ratio">
+				<source>Red ratio</source>
+				<target>着色割合</target>
+			</trans-unit>
+			<trans-unit id="Field_Comment" resname="Field_Comment">
+				<source>Comment</source>
+				<target>コメント</target>
+			</trans-unit>
+			<trans-unit id="Field_Date" resname="Field_Date">
+				<source>Date</source>
+				<target>日付</target>
+			</trans-unit>
+			<trans-unit id="Field_Name" resname="Field_Name">
+				<source>Name</source>
+				<target>名前</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

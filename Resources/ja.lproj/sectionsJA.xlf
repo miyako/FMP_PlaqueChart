@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file datatype="plaintext" original="sections" source-language="en" target-language="ja">
+		<body>
+			<trans-unit id="Title_ExamResults" resname="Title_ExamResults">
+				<source>Exam results</source>
+				<target>検査結果</target>
+			</trans-unit>
+			<trans-unit id="Title_Staff" resname="Title_Staff">
+				<source>Staff</source>
+				<target>スタッフ</target>
+			</trans-unit>
+			<trans-unit id="Title_ChartEditor" resname="Title_ChartEditor">
+				<source>Create plaque chart</source>
+				<target>プラークチャート作成</target>
+			</trans-unit>
+			<trans-unit id="Title_ChartViewer" resname="Title_ChartViewer">
+				<source>Plaque chart</source>
+				<target>プラークチャート</target>
+			</trans-unit>
+			<trans-unit id="Title_StaffEdit" resname="Title_StaffEdit">
+				<source>Edit staff</source>
+				<target>スタッフ編集</target>
+			</trans-unit>
+			<trans-unit id="Home_Results_Title" resname="Home_Results_Title">
+				<source>Exam results</source>
+				<target>検査結果</target>
+			</trans-unit>
+			<trans-unit id="Home_Results_Desc" resname="Home_Results_Desc">
+				<source>Review saved plaque charts and their red-surface ratio.</source>
+				<target>保存済みのプラークチャートと赤変割合を確認します。</target>
+			</trans-unit>
+			<trans-unit id="Home_Staff_Title" resname="Home_Staff_Title">
+				<source>Staff</source>
+				<target>スタッフ</target>
+			</trans-unit>
+			<trans-unit id="Home_Staff_Desc" resname="Home_Staff_Desc">
+				<source>Manage the staff members who record exams.</source>
+				<target>検査を記録するスタッフを管理します。</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

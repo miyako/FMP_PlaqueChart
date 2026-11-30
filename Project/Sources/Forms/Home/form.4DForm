@@ -1,0 +1,183 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 480,
+	"windowMinHeight": 450,
+	"windowMaxWidth": 480,
+	"windowMaxHeight": 450,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": ":xliff:App_Title",
+	"method": "method.4dm",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"titleText": {
+					"type": "text",
+					"class": "title",
+					"top": 20,
+					"left": 20,
+					"width": 440,
+					"height": 40,
+					"text": ":xliff:App_Title"
+				},
+				"lblStaff": {
+					"type": "text",
+					"class": "label",
+					"top": 84,
+					"left": 40,
+					"width": 120,
+					"height": 22,
+					"verticalAlign": "middle",
+					"text": ":xliff:Label_Staff"
+				},
+				"ddStaff": {
+					"type": "dropdown",
+					"dataSource": "Form.staffSel",
+					"dataSourceTypeHint": "object",
+					"top": 82,
+					"left": 170,
+					"width": 200,
+					"height": 26
+				},
+				"lblPatient": {
+					"type": "text",
+					"class": "label",
+					"top": 122,
+					"left": 40,
+					"width": 120,
+					"height": 22,
+					"verticalAlign": "middle",
+					"text": ":xliff:Label_PatientID"
+				},
+				"inpPatient": {
+					"type": "input",
+					"dataSource": "Form.patientID",
+					"dataSourceTypeHint": "text",
+					"top": 120,
+					"left": 170,
+					"width": 200,
+					"height": 24
+				},
+				"btnCreate": {
+					"type": "button",
+					"class": "primary",
+					"style": "flat",
+					"top": 160,
+					"left": 170,
+					"width": 200,
+					"height": 32,
+					"text": ":xliff:Button_CreateChart",
+					"method": "ObjectMethods/btnCreate.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule1": {
+					"type": "line",
+					"top": 212,
+					"left": 40,
+					"width": 400,
+					"height": 1,
+					"stroke": "#d9d9d9",
+					"lineCap": "square"
+				},
+				"card2Title": {
+					"type": "text",
+					"class": "cardTitle",
+					"top": 228,
+					"left": 40,
+					"width": 300,
+					"height": 22,
+					"text": ":xliff:Home_Results_Title"
+				},
+				"card2Desc": {
+					"type": "text",
+					"class": "cardDesc",
+					"top": 254,
+					"left": 40,
+					"width": 300,
+					"height": 40,
+					"text": ":xliff:Home_Results_Desc"
+				},
+				"btnGo2": {
+					"type": "button",
+					"style": "flat",
+					"top": 256,
+					"left": 360,
+					"width": 80,
+					"height": 32,
+					"text": ":xliff:Button_Go",
+					"method": "ObjectMethods/btnGoResults.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule2": {
+					"type": "line",
+					"top": 308,
+					"left": 40,
+					"width": 400,
+					"height": 1,
+					"stroke": "#d9d9d9",
+					"lineCap": "square"
+				},
+				"card3Title": {
+					"type": "text",
+					"class": "cardTitle",
+					"top": 324,
+					"left": 40,
+					"width": 300,
+					"height": 22,
+					"text": ":xliff:Home_Staff_Title"
+				},
+				"card3Desc": {
+					"type": "text",
+					"class": "cardDesc",
+					"top": 350,
+					"left": 40,
+					"width": 300,
+					"height": 40,
+					"text": ":xliff:Home_Staff_Desc"
+				},
+				"btnGo3": {
+					"type": "button",
+					"style": "flat",
+					"top": 352,
+					"left": 360,
+					"width": 80,
+					"height": 32,
+					"text": ":xliff:Button_Go",
+					"method": "ObjectMethods/btnGoStaff.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusText": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"class": "status",
+					"top": 410,
+					"left": 20,
+					"width": 440,
+					"height": 18,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_PlaqueChart" uuid="B0000000000000000000000000000001" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Staff" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="F0010002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">名前</comment>
+			</field_extra>
+		</field>
+		<field name="sourceUUID" uuid="F0010003000000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">主キー (FileMaker UUID, kept for dump traceability)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">tbl_スタッフ</comment>
+		</table_extra>
+	</table>
+	<table name="ExamResult" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="patientID" uuid="F0020002000000000000000000000000" type="10" limiting_length="32" id="2">
+			<field_extra>
+				<comment format="text">患者ID</comment>
+			</field_extra>
+		</field>
+		<field name="staffName" uuid="F0020003000000000000000000000000" type="10" limiting_length="64" id="3">
+			<field_extra>
+				<comment format="text">スタッフ</comment>
+			</field_extra>
+		</field>
+		<field name="chartJSON" uuid="F0020004000000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">検査結果 (per-surface chart state as JSON)</comment>
+			</field_extra>
+		</field>
+		<field name="redRatio" uuid="F0020005000000000000000000000000" type="3" id="5">
+			<field_extra>
+				<comment format="text">着色割合 (percent of visible surfaces marked red)</comment>
+			</field_extra>
+		</field>
+		<field name="comment" uuid="F0020006000000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">コメント</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0020007000000000000000000000000" type="8" id="7">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (date part; port-added, set on save)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAtTime" uuid="F0020008000000000000000000000000" type="9" id="8">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (time part; port-added, set on save)</comment>
+			</field_extra>
+		</field>
+		<field name="sourceUUID" uuid="F0020009000000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">PrimaryKey (FileMaker UUID, kept for dump traceability)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">tbl_検査結果</comment>
+		</table_extra>
+	</table>
+	<table name="ChartTool" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="logoBase64" uuid="F0030002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">logo (container; kept as the base64 JPEG text fmptools dumps)</comment>
+			</field_extra>
+		</field>
+		<field name="mainHTML" uuid="F0030003000000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">MainHTML (interactive chart editor template)</comment>
+			</field_extra>
+		</field>
+		<field name="showOnlyHTML" uuid="F0030004000000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">showOnlyHTML (read-only chart template)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">tbl_チャート作成ツール (single-row template/config table)</comment>
+		</table_extra>
+	</table>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="1">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Staff"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="1">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="ExamResult"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020003000000000000000000000000" type="1">
+		<field_ref uuid="F0020002000000000000000000000000" name="patientID">
+			<table_ref uuid="A0020000000000000000000000000000" name="ExamResult"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="1">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="ChartTool"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

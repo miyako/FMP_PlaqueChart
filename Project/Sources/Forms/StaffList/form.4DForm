@@ -1,0 +1,129 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 480,
+	"windowMinHeight": 400,
+	"windowMaxWidth": 480,
+	"windowMaxHeight": 400,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": ":xliff:Title_Staff",
+	"method": "method.4dm",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"titleText": {
+					"type": "text",
+					"class": "header",
+					"top": 14,
+					"left": 20,
+					"width": 300,
+					"height": 24,
+					"text": ":xliff:Title_Staff"
+				},
+				"btnBack": {
+					"type": "button",
+					"style": "flat",
+					"top": 12,
+					"left": 370,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Back",
+					"action": "cancel"
+				},
+				"lbStaff": {
+					"type": "listbox",
+					"dataSource": "Form.staff",
+					"listboxType": "collection",
+					"currentItemSource": "Form.currentStaff",
+					"resizingMode": "legacy",
+					"top": 56,
+					"left": 20,
+					"width": 440,
+					"height": 250,
+					"columns": [
+						{
+							"name": "colName",
+							"dataSource": "This.name",
+								"enterable": false,
+							"width": 320,
+							"minWidth": 200,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrName",
+								"text": ":xliff:Field_Name"
+							},
+							"footer": {
+								"name": "ftrName",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"btnNew": {
+					"type": "button",
+					"style": "flat",
+					"top": 318,
+					"left": 20,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_New",
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnEdit": {
+					"type": "button",
+					"style": "flat",
+					"top": 318,
+					"left": 120,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Edit",
+					"method": "ObjectMethods/btnEdit.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDelete": {
+					"type": "button",
+					"style": "flat",
+					"top": 318,
+					"left": 220,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Delete",
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusText": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"class": "status",
+					"top": 354,
+					"left": 20,
+					"width": 440,
+					"height": 18,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,53 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 720,
+	"windowMinHeight": 510,
+	"windowMaxWidth": 720,
+	"windowMaxHeight": 510,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": ":xliff:Title_ChartViewer",
+	"method": "method.4dm",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"btnBack": {
+					"type": "button",
+					"style": "flat",
+					"top": 12,
+					"left": 12,
+					"width": 90,
+					"height": 28,
+					"text": ":xliff:Button_Back",
+					"action": "cancel"
+				},
+				"chartArea": {
+					"type": "webArea",
+					"top": 48,
+					"left": 0,
+					"width": 720,
+					"height": 462,
+					"webEngine": "embedded",
+					"methodsAccessibility": "all",
+					"events": [
+						"onBeginUrlLoading",
+						"onEndUrlLoading",
+						"onUrlLoadingError"
+					]
+				}
+			}
+		}
+	]
+}
