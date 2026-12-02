@@ -186,9 +186,20 @@ fixed with `var <>TestErrLog : Collection` in each using method). The
 LSP pass is parser-grade; before delivering, also read the errors XML
 (or run the IDE Check Syntax). Measured on 21.2 LTS (100695).
 
+The IDE check also rejected the first repair attempt: `Not(OK)` — `OK`
+is a **Longint** system variable, so it cannot be passed to `Not`
+(「変数"OK"のタイプは 倍長整数 から ブール に変更できません」); compare
+`If (OK=0)` instead. And declaring the same interprocess variable with
+`var <>x : T` in two methods is a redefinition (warning 520.19) — declare
+it once (a compiler declarations method) or avoid the shared variable
+entirely; the error handler now owns its output files directly.
+
 `Test_Headless` (tool4d, headless) validates: template byte-equality
 against the dump, page generation for both modes (placeholders replaced,
 shim present in the editor page only), seed-vs-dump record match
 (null-safe), and a `wv_save` round-trip. Results go to
-`output/test_headless.json`; runtime errors to `output/test_errors.json`
-via `Test_ErrHandler` + `ON ERR CALL`.
+`output/test_headless.json`; each runtime error becomes its own
+`output/test_errors/<UUID>.json` via `Test_ErrHandler` + `ON ERR CALL`
+(one file per error: 21.2 LTS `4D.File` has no `.exists`, and
+`File.open("append")` cannot create a missing file, so read-modify-write
+and append-to-one-file both need an existence check that does not exist).

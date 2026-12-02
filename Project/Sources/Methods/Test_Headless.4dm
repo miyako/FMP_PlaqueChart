@@ -13,9 +13,7 @@
 
 var $report : Object
 var $status : Object
-var <>TestErrLog : Collection
 
-<>TestErrLog:=New collection()
 ON ERR CALL("Test_ErrHandler")
 
 GenerateSampleData
