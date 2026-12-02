@@ -17,8 +17,10 @@
 // $4d.wv_save with the patient ID / staff name baked in at build time --
 // the template reads patientId from an EMPTY span (its number is rendered
 // outside the span, see docs/findings.md), so the JSON's own patientId is
-// unusable. The injection happens at page-build time because On End URL
-// Loading never fired for these areas on 21.2 LTS (macOS), so a post-load
+// unusable -- and routes the result to $4d.wv_saved, which gives the user
+// the feedback the FileMaker script's window closing provided. The
+// injection happens at page-build time because On End URL Loading never
+// fired for these areas on 21.2 LTS (macOS), so a post-load
 // WA Evaluate JavaScript injection could not be timed.
 #DECLARE($mode : Text; $patientID : Text; $staffName : Text; $initialJSON : Text) -> $path : Text
 
@@ -40,7 +42,7 @@ Else
 	Else
 		$template:=$tool.mainHTML
 	End if
-	$template:=Replace string($template; "</head>"; "<script>window.FileMaker={PerformScript:function(name,param){$4d.wv_save(param,'__PATIENTID__','__STAFFNAME__',function(){})}};</script></head>")
+	$template:=Replace string($template; "</head>"; "<script>window.FileMaker={PerformScript:function(name,param){$4d.wv_save(param,'__PATIENTID__','__STAFFNAME__',function(r){$4d.wv_saved(r)})}};</script></head>")
 	$template:=Replace string($template; "__PATIENTID__"; $patientID)
 	$template:=Replace string($template; "__STAFFNAME__"; $staffName)
 End if

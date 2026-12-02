@@ -123,6 +123,7 @@ $report.editorPageHasPatientID:=Position("0012"; $file.getText())>0
 $report.editorPageHasStaffName:=Position("山田　太郎"; $file.getText())>0
 $report.editorPageNoPlaceholder:=(Position("__PATIENTID__"; $file.getText())=0) && (Position("__STAFFNAME__"; $file.getText())=0)
 $report.editorPageHasShim:=Position("$4d.wv_save(param,'0012'"; $file.getText())>0
+$report.editorPageShimRoutesResult:=Position("$4d.wv_saved(r)"; $file.getText())>0
 
 $result:=ds.ExamResult.query("patientID = :1"; "1234").first()
 $path:=BuildChartPage("viewer"; ""; ""; $result.chartJSON)

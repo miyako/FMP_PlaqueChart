@@ -97,6 +97,35 @@ renders **zero rows** unless the form JSON also declares
 `"listboxType": "collection"`. The property is not inferred from the data
 source, and the missing rows look like a data problem, not a form problem.
 
+### A `$4d` callback may chain into another `$4d` method, and that method can close the dialog (generalises)
+
+The save flow that finally matched the original's behaviour: the page's
+`FileMaker.PerformScript` shim calls `$4d.wv_save(..., function(r){
+$4d.wv_saved(r) })` — a **second** `$4d` call from inside the first call's
+JS callback works (the callback runs after the first method returned, in
+the form's process). `wv_saved` then does the post-save work in the form's
+own process: refresh an open list via `CALL FORM($listWindow; Formula(
+LoadExamResults("")))` (same-process CALL FORM is fine) and `ACCEPT` —
+which closes the `DIALOG(...; *)` form exactly like an accept button.
+Without this, a web-area save is **silent**: the record commits, the
+callback result is discarded, the window stays open, and the user reads
+"the save button doesn't do anything". Both the silent success and a
+swallowed failure look identical, because the embedded engine does not
+display JavaScript `alert()` dialogs either.
+
+### `WA Evaluate JavaScript` from plain method code can hang; from a form event it works (generalises)
+
+With the editor form shown via `DIALOG(...; *)` in worker 1,
+`WA Evaluate JavaScript(*; area; ...)` called from **plain method code**
+after the dialog opened hung (empty result, process idle) — even after
+`ACTIVATE WINDOW` on the form's window. The identical call from the
+form's own **event context** (an `On Timer` form event) returned
+immediately and correctly. When driving a web area programmatically, run
+the call from a form event (`SET TIMER` + `On Timer`, with `onTimer`
+declared in the form's `events` array — forgetting that declaration makes
+the timer silently never fire), not from the method that opened the
+dialog.
+
 ## 4D language / ORDA
 
 ### `Folder(Temporary folder)` throws (generalises)
@@ -127,8 +156,10 @@ fix was `Num()` at seed time plus null-safe comparisons in the test.
   read state through the shared `$formObj`, never through `Form` from the
   launching process (a runtime error alert there hangs a CLI run).
 - A killed full-4D run leaves a process holding the data file; later runs
-  hang at startup. `pkill -9 -f "4D.app/Contents/MacOS/4D"` before runs,
-  and wrap runs in `timeout -s KILL`.
+  hang at startup with 「データベースを開くことができません」. Clean up by
+  **PID** (`ps aux | grep <project>.4DProject`, then `kill -9 <pid>`) —
+  never `pkill -9 -f "4D.app/Contents/MacOS/4D"`, which also kills every
+  other 4D project the user has open. Wrap runs in `timeout -s KILL`.
 
 ## FileMaker dump quirks
 

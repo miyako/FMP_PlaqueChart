@@ -30,3 +30,7 @@ Thumbs.db
 /fmp.json
 /fmp.sqlite
 /output/
+
+# 4D backup artifacts
+*.4BK
+backupHistory.json
