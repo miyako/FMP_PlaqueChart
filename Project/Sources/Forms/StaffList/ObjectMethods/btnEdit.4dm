@@ -6,7 +6,8 @@ If (FORM Event.code=On Clicked)
 		return
 	End if
 	Form.staffName:=Form.currentStaff.name
-	If (DIALOG("StaffEdit")=1)
+	DIALOG("StaffEdit")
+	If (OK=1)
 		Form.currentStaff.name:=Form.staffName
 		$status:=Form.currentStaff.save()
 		If (Not($status.success))

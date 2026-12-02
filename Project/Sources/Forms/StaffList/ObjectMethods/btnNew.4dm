@@ -5,7 +5,8 @@ If (FORM Event.code=On Clicked)
 
 	$staff:=ds.Staff.new()
 	Form.staffName:=""
-	If (DIALOG("StaffEdit")=1)
+	DIALOG("StaffEdit")
+	If (OK=1)
 		$staff.name:=Form.staffName
 		$status:=$staff.save()
 		If (Not($status.success))

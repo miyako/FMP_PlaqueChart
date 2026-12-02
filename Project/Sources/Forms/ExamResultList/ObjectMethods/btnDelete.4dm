@@ -5,7 +5,8 @@ If (FORM Event.code=On Clicked)
 	If (Form.currentResult=Null)
 		return
 	End if
-	If (Not(CONFIRM(Localized string("Alert_DeleteResult"))))
+	CONFIRM(Localized string("Alert_DeleteResult"))
+	If (Not(OK))
 		return
 	End if
 	$status:=Form.currentResult.drop()

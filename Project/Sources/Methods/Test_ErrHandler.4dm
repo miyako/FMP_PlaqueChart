@@ -4,6 +4,7 @@
 // leaves evidence.
 #DECLARE
 
+var <>TestErrLog : Collection
 var $errs : Collection
 var $file : 4D.File
 

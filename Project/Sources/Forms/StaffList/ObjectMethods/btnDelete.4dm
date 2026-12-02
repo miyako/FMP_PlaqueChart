@@ -5,7 +5,8 @@ If (FORM Event.code=On Clicked)
 	If (Form.currentStaff=Null)
 		return
 	End if
-	If (Not(CONFIRM(Localized string("Alert_DeleteStaff"))))
+	CONFIRM(Localized string("Alert_DeleteStaff"))
+	If (Not(OK))
 		return
 	End if
 	$status:=Form.currentStaff.drop()

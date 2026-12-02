@@ -174,6 +174,18 @@ fix was `Num()` at seed time plus null-safe comparisons in the test.
 
 ## Test harness
 
+### The tool4d LSP checker under-reports vs the IDE Check Syntax (generalises)
+
+`tool4d-lsp-stdio check-syntax` / `validate` reported **0 diagnostics** on
+code that 4D's own Check Syntax (which writes
+`Data/Logs/<project>_errors.xml`) flagged: `If (Not(CONFIRM(...)))` and
+`If (DIALOG("StaffEdit")=1)` — `CONFIRM` and `DIALOG` return nothing,
+they set the `OK` system variable — and an interprocess variable used
+without an explicit declaration (`<>TestErrLog:=New collection()`;
+fixed with `var <>TestErrLog : Collection` in each using method). The
+LSP pass is parser-grade; before delivering, also read the errors XML
+(or run the IDE Check Syntax). Measured on 21.2 LTS (100695).
+
 `Test_Headless` (tool4d, headless) validates: template byte-equality
 against the dump, page generation for both modes (placeholders replaced,
 shim present in the editor page only), seed-vs-dump record match
